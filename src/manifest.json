@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "HLS を MP4 で保存",
+  "version": "2.1.0",
+  "description": "現在のタブで検出した HLS 動画を MP4 として保存します。",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "HLS を MP4 で保存",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src http://127.0.0.1:18765"
+  }
+}
