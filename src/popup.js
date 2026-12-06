@@ -83,7 +83,7 @@ async function refresh() {
     if (key !== checkedKey) return;
     connected = false;
     connectionStatus.textContent = error.name === 'TypeError' || error.name === 'TimeoutError'
-      ? 'WSL の保存サービスに接続できません。npm start を確認してください。' : error.message;
+      ? '保存サービスに接続できません。端末で npm start が実行されているか確認してください。' : error.message;
   } finally {
     if (refreshingKey === checkedKey) refreshingKey = undefined;
     updateStartButton();
@@ -106,7 +106,7 @@ document.querySelector('#connection').addEventListener('submit', async event => 
   event.preventDefault();
   const submittedKey = keyInput.value.trim();
   if (!/^[a-f0-9]{48}$/.test(submittedKey)) {
-    connectionStatus.textContent = 'WSL の端末に表示された接続キーを入力してください。';
+    connectionStatus.textContent = '保存サービスを起動した端末に表示された接続キーを入力してください。';
     return;
   }
   key = submittedKey;
@@ -150,7 +150,7 @@ async function initialize() {
   key = connectionKey;
   keyInput.value = key ?? '';
   settings.open = !key;
-  if (!key) connectionStatus.textContent = 'WSL の保存サービスに表示された接続キーを入力してください。';
+  if (!key) connectionStatus.textContent = '保存サービスを起動した端末に表示された接続キーを入力してください。';
   tab = activeTab;
   const tabKey = `tab:${tab?.id}`;
   chrome.storage.session.onChanged.addListener(changes => {
